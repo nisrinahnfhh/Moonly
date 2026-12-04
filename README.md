@@ -1,11 +1,17 @@
 **Progress Mingguan**
 
-**Minggu 1 (TANGGAL MULAI - TANGGAL SELESAI)**
+**Minggu 1 (15 November 2026 - 22 November 2026)**
 
 - Inisialisasi Repositori & Deskripsi Proyek (`HASH`): Initial commit dan penulisan deskripsi proyek pada README.
 - Penyusunan SRS Bab 1: Introduction (`HASH`): Tujuan dokumen, konvensi dokumen, target pembaca, cakupan proyek, referensi, serta singkatan.
 
-**Minggu 2 (TANGGAL MULAI - TANGGAL SELESAI)**
+**Minggu 2 (23 November 2026 - 29 November 2026)**
 
 - Penyusunan SRS Bab 2: Overall Description (`HASH`): Gambaran produk, fitur utama, kelas pengguna, lingkungan operasi, batasan desain dan implementasi, serta asumsi dan dependensi.
 - Penyusunan SRS Bab 3: System Features (`HASH`): Kebutuhan fungsional autentikasi (JWT dan refresh token), siklus, log harian, gejala kustom, pengingat, profil, prediksi haid dan masa subur, serta ekspor CSV.
+
+**Minggu 3 (30 November 2026 - 4 December 2026)**
+
+- Penyelesaian SRS Bab 4: External Interface Requirements (`HASH`): Antarmuka pengguna, perangkat keras, perangkat lunak, dan komunikasi.
+- Penyelesaian SRS Bab 5 & 6: Nonfunctional dan Other Requirements (`HASH`): Kebutuhan kinerja, keamanan, kualitas perangkat lunak, kebutuhan database, serta glosarium.
+- Revisi SRS (`HASH`): Perbaikan SRS berdasarkan masukan instruktur dan finalisasi dokumen.
