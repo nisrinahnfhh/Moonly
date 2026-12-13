@@ -16,7 +16,7 @@
 - Penyelesaian SRS Bab 5 & 6: Nonfunctional dan Other Requirements (`HASH`): Kebutuhan kinerja, keamanan, kualitas perangkat lunak, kebutuhan database, serta glosarium.
 - Revisi SRS (`HASH`): Perbaikan SRS berdasarkan masukan instruktur dan finalisasi dokumen.
 
-### 📅 Minggu 4 (5 December 2026 - 13 December 2026)
+**Minggu 4 (5 December 2026 - 13 December 2026)**
 
 - Inisialisasi Backend & Database (`HASH`, `HASH`, `HASH`): Setup project Node.js dengan Express, konfigurasi environment `.env.example`, koneksi MySQL, dan skema database (users, refresh_tokens, cycles, daily_logs, reminders, custom_symptoms, log_symptom).
 - Utilitas & Middleware (`HASH`, `HASH`, `HASH`, `HASH`): Fungsi validasi, pembuat access token dan refresh token, pembungkus handler async, pengecekan kepemilikan data, dan middleware autentikasi JWT.
