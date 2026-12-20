@@ -1,57 +1,47 @@
 package com.example.moonly.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val LightColors = lightColorScheme(
+    primary = MoonlyPlum,
+    onPrimary = Color.White,
+    primaryContainer = MoonlyPink,
+    onPrimaryContainer = MoonlyPlumDark,
+    background = MoonlyBackground,
+    onBackground = MoonlyText,
+    surface = Color.White,
+    onSurface = MoonlyText,
+    surfaceVariant = MoonlyPink,
+    onSurfaceVariant = MoonlyMuted,
+    outline = MoonlyOutline,
+    error = MoonlyError
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val DarkColors = darkColorScheme(
+    primary = Color(0xFFE2B3DA),
+    onPrimary = Color(0xFF3E1239),
+    primaryContainer = MoonlyPlumDark,
+    onPrimaryContainer = MoonlyPink,
+    background = Color(0xFF1D1220),
+    onBackground = Color(0xFFF0E4EE),
+    surface = Color(0xFF2A1B2D),
+    onSurface = Color(0xFFF0E4EE),
+    outline = Color(0xFF8A7386),
+    error = Color(0xFFF2B8B5)
 )
 
 @Composable
 fun MoonlyTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) DarkColors else LightColors,
         typography = Typography,
         content = content
     )
