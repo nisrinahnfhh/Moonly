@@ -1,4 +1,4 @@
-package com.example.moonly.data.model
+package com.example.moonly.model
 
 import com.google.gson.annotations.SerializedName
 

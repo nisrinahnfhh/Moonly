@@ -1,7 +1,7 @@
-package com.example.moonly.data.remote
+package com.example.moonly.service
 
-import com.example.moonly.data.local.TokenStore
-import com.example.moonly.data.model.RefreshRequest
+import com.example.moonly.local.TokenStore
+import com.example.moonly.model.RefreshRequest
 import com.example.moonly.util.SessionEvents
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

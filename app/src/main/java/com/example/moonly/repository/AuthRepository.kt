@@ -1,12 +1,12 @@
-package com.example.moonly.data.repository
+package com.example.moonly.repository
 
-import com.example.moonly.data.local.TokenStore
-import com.example.moonly.data.model.LoginRequest
-import com.example.moonly.data.model.LoginResponse
-import com.example.moonly.data.model.MessageResponse
-import com.example.moonly.data.model.RefreshRequest
-import com.example.moonly.data.model.RegisterRequest
-import com.example.moonly.data.remote.ApiService
+import com.example.moonly.local.TokenStore
+import com.example.moonly.model.LoginRequest
+import com.example.moonly.model.LoginResponse
+import com.example.moonly.model.MessageResponse
+import com.example.moonly.model.RefreshRequest
+import com.example.moonly.model.RegisterRequest
+import com.example.moonly.service.ApiService
 import com.example.moonly.util.ApiResult
 import com.example.moonly.util.safeApiCall
 import kotlinx.coroutines.flow.first

@@ -1,7 +1,6 @@
 package com.example.moonly
 
 import android.app.Application
-import com.example.moonly.data.AppContainer
 
 class MoonlyApp : Application() {
 

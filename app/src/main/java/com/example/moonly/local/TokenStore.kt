@@ -1,4 +1,4 @@
-package com.example.moonly.data.local
+package com.example.moonly.local
 
 import android.content.Context
 import androidx.datastore.core.DataStore
