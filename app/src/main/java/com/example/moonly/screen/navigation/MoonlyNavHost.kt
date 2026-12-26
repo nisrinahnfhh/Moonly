@@ -33,6 +33,8 @@ import androidx.navigation.navArgument
 import com.example.moonly.AppContainer
 import com.example.moonly.screen.auth.LoginScreen
 import com.example.moonly.screen.auth.RegisterScreen
+import com.example.moonly.screen.calendar.CalendarScreen
+import com.example.moonly.screen.calendar.StatsScreen
 import com.example.moonly.screen.cycle.CycleFormScreen
 import com.example.moonly.screen.cycle.CycleListScreen
 import com.example.moonly.screen.home.HomeScreen
@@ -76,6 +78,7 @@ fun MoonlyNavHost(container: AppContainer) {
     val navController = rememberNavController()
     var infoMessage by rememberSaveable { mutableStateOf<String?>(null) }
 
+    // Sesi berakhir (refresh token tidak valid): kembali ke Login
     LaunchedEffect(Unit) {
         SessionEvents.expired.collect {
             navController.navigate(Routes.LOGIN) { popUpTo(0) }
@@ -110,6 +113,7 @@ fun MoonlyNavHost(container: AppContainer) {
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
         ) {
+            // ---------- Autentikasi ----------
             composable(Routes.LOGIN) {
                 LoginScreen(
                     onLoginSuccess = {
@@ -132,13 +136,17 @@ fun MoonlyNavHost(container: AppContainer) {
                 )
             }
 
+            // ---------- Beranda ----------
             composable(Routes.HOME) {
                 HomeScreen(
                     onAddCycle = { navController.navigate(Routes.cycleForm()) },
-                    onOpenLog = { navController.navigate(Routes.logForm(date = todayString())) }
+                    onOpenLog = { navController.navigate(Routes.logForm(date = todayString())) },
+                    onOpenCalendar = { navController.navigate(Routes.CALENDAR) },
+                    onOpenStats = { navController.navigate(Routes.STATS) }
                 )
             }
 
+            // ---------- Siklus ----------
             composable(Routes.CYCLES) {
                 CycleListScreen(
                     onAdd = { navController.navigate(Routes.cycleForm()) },
@@ -156,6 +164,7 @@ fun MoonlyNavHost(container: AppContainer) {
                 )
             }
 
+            // ---------- Log harian ----------
             composable(Routes.LOGS) {
                 LogListScreen(
                     onAdd = { navController.navigate(Routes.logForm()) },
@@ -182,12 +191,29 @@ fun MoonlyNavHost(container: AppContainer) {
                 )
             }
 
+            // ---------- Gejala kustom ----------
             composable(Routes.SYMPTOMS) {
                 SymptomListScreen(onBack = { navController.popBackStack() })
             }
 
-            composable(Routes.REMINDERS) { ReminderListScreen() }
+            // ---------- Pengingat ----------
+            composable(Routes.REMINDERS) {
+                ReminderListScreen()
+            }
 
+            // ---------- Kalender dan statistik ----------
+            composable(Routes.CALENDAR) {
+                CalendarScreen(
+                    onBack = { navController.popBackStack() },
+                    onDateClick = { date -> navController.navigate(Routes.logForm(date = date)) },
+                    onOpenStats = { navController.navigate(Routes.STATS) }
+                )
+            }
+            composable(Routes.STATS) {
+                StatsScreen(onBack = { navController.popBackStack() })
+            }
+
+            // ---------- Profil dan ekspor ----------
             composable(Routes.PROFILE) {
                 ProfileScreen(
                     onOpenSymptoms = { navController.navigate(Routes.SYMPTOMS) },
