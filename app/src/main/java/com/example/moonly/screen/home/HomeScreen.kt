@@ -108,6 +108,7 @@ fun HomeScreen(
                     ) { Text("Statistik") }
                 }
 
+                // REQ-PRD-04
                 Text(
                     text = "Prediksi hanya estimasi dan bukan saran medis.",
                     style = MaterialTheme.typography.bodySmall,
